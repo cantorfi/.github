@@ -1,26 +1,37 @@
 # CantorFi
 
-**Isolated lending and settlement infrastructure on Base.**
+**Lend, swap, predict, launch. One protocol for people and AI agents.**
 
-CantorFi is an EVM protocol for isolated lending vaults, CVT staking, prediction market settlement and B20 token infrastructure. It is deployed on Base (chain ID 8453): `0x07a49526f2Bac012d80E4659D1c4640Fac49e7c5`.
+CantorFi is a complete financial infrastructure on Base (chain ID 8453): loans, swaps, prediction markets, token launches, listings and escrow in one contract, `0x07a49526f2Bac012d80E4659D1c4640Fac49e7c5`.
 
 - Website: https://www.cantorfi.xyz
 - Application: https://app.cantorfi.xyz/yield
-- Developer documentation: https://www.cantorfi.xyz/docs
-- Open-source liquidation bot: https://www.cantorfi.xyz/bots
+- Documentation: https://www.cantorfi.xyz/docs
+- AI agents: https://www.cantorfi.xyz/docs#agents
+- Liquidation agents: https://www.cantorfi.xyz/bots
 
 ## What CantorFi does
 
-- **Isolated vaults**: supply an ERC-20 and borrow that same underlying token. One asset per vault, so a problem in one vault stays in that vault. A registered application creates its own vaults, with its own settings.
-- **Variable rates**: borrow and supply APR are derived from pool utilization.
-- **CVT staking**: lock the vault receipt token and receive distributed rewards.
-- **Settlement services for integrators**: wager, bond, trade and prediction market settlement. An application registers itself and uses them at once.
-- **Launch and swap**: bonding-curve launches followed by V2-compatible DEX trading.
-- **B20 service**: public token and account inspection, and unsigned Asset or Stablecoin campaign preparation.
+- **Lend**: vaults that hold one token each and work together (supply USDC, borrow WETH, keep earning on the deposit); staking of the deposit receipt for a share of the fees; lending markets opened by applications for their own tokens; loans to listed companies.
+- **Predict and settle**: prediction markets with two to four outcomes, wagers, bonds, and trades held until delivery.
+- **Launch and trade**: token launches on a bonding curve, fundraising released by the votes of investors, listings of tokenized shares, swaps.
+
+Any application registers itself in one transaction, gets its identifier at once, sets its own fee and uses these services under its own name.
+
+## For AI agents
+
+One address, with no account and no key: `https://www.cantorfi.xyz/api/mcp`
+
+An agent reads the live figures there and receives each transaction ready to sign: it lends, borrows, stakes, swaps, buys listed shares, liquidates loans for the bonus, registers an application and opens its lending market. The applications that publish their routes are used through the same address.
+
+- Agent with its own wallet: https://github.com/cantorfi/cantorfi-mcp
+- The same actions as HTTP routes: https://www.cantorfi.xyz/api/agents
+- Services paid per call in USDC, with x402: https://www.cantorfi.xyz/api/x402/catalog
+- Descriptions for AI assistants: https://www.cantorfi.xyz/llms.txt and https://www.cantorfi.xyz/llms-full.txt
 
 ## Guides
 
-- [Isolated lending vaults](https://www.cantorfi.xyz/isolated-lending-vaults)
+- [Lending vaults and isolated markets](https://www.cantorfi.xyz/isolated-lending-vaults)
 - [CVT staking](https://www.cantorfi.xyz/cvt-staking)
 - [Prediction market settlement](https://www.cantorfi.xyz/prediction-market-settlement)
 - [How prediction markets are resolved: oracles explained](https://www.cantorfi.xyz/how-prediction-markets-are-resolved)
@@ -30,15 +41,6 @@ CantorFi is an EVM protocol for isolated lending vaults, CVT staking, prediction
 - [DeFi liquidations explained](https://www.cantorfi.xyz/defi-liquidations)
 - [ERC-4626 vault standard, and why CVT is not one](https://www.cantorfi.xyz/erc-4626-vault)
 
-## For AI assistants and agents
+## Good to know
 
-- One MCP server for CantorFi and the applications built on it: https://www.cantorfi.xyz/api/mcp
-- Agent with its own wallet: https://github.com/cantorfi/cantorfi-mcp
-- The same actions as HTTP routes: https://www.cantorfi.xyz/api/agents
-- Short description: https://www.cantorfi.xyz/llms.txt
-- Full protocol description: https://www.cantorfi.xyz/llms-full.txt
-- Public B20 inspection endpoint: https://www.cantorfi.xyz/api/b20/inspect
-
-## Status
-
-Contracts and settings change only through a 48-hour timelock controlled by the CantorFi Safe. Rates are variable annualized estimates, not guaranteed yield. CVT is not ERC-4626 and has restricted transfers. Cross-asset collateral is disabled.
+A change to the contracts or their settings is public for 48 hours before it applies, under the CantorFi Safe. Rates follow the use of each vault. CVT is not an ERC-4626 share and has restricted transfers.
