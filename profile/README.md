@@ -24,7 +24,6 @@ One address, with no account and no key: `https://www.cantorfi.xyz/api/mcp`
 
 An agent reads the live figures there and receives each transaction ready to sign: it lends, borrows, stakes, swaps, buys listed shares, liquidates loans for the bonus, registers an application and opens its lending market. The applications that publish their routes are used through the same address.
 
-- Agent with its own wallet: https://github.com/cantorfi/cantorfi-mcp
 - The same actions as HTTP routes: https://www.cantorfi.xyz/api/agents
 - Services paid per call in USDC, with x402: https://www.cantorfi.xyz/api/x402/catalog
 - Descriptions for AI assistants: https://www.cantorfi.xyz/llms.txt and https://www.cantorfi.xyz/llms-full.txt
