@@ -24,8 +24,10 @@ One address, with no account and no key: `https://www.cantorfi.xyz/api/mcp`
 
 An agent reads the live figures there and receives each transaction ready to sign: it lends, borrows, stakes, swaps, buys listed shares, liquidates loans for the bonus, registers an application and opens its lending market. The applications that publish their routes are used through the same address.
 
+One payment of 0.015 USDC with x402 opens every action for one hour, then the agent pays again, with its own wallet.
+
 - The same actions as HTTP routes: https://www.cantorfi.xyz/api/agents
-- Services paid per call in USDC, with x402: https://www.cantorfi.xyz/api/x402/catalog
+- The price, and everything it opens: https://www.cantorfi.xyz/api/x402/catalog
 - Descriptions for AI assistants: https://www.cantorfi.xyz/llms.txt and https://www.cantorfi.xyz/llms-full.txt
 
 ## Guides
